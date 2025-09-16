@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Lựa món mà em thích điii nàaa?</title>
+  <script src="data.js"></script>
+  <style>
+    body { background-color: #fffaf0; font-family: 'Segoe UI'; text-align: center; padding: 30px; }
+    h1 { color: #ff69b4; font-size: 32px; margin-bottom: 40px; }
+    .food-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+    .food { width: 200px; background: #fff; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 15px; }
+    .food img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 5px solid #ff69b4; }
+    .food-name { font-size: 18px; margin-top: 10px; color: #d94f4f; }
+    .checkbox { margin-top: 8px; font-size: 14px; }
+    .next-btn { margin-top: 40px; font-size: 18px; padding: 12px 24px; background: #ff6f91; color: white; border: none; border-radius: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Lựa món mà em thích điii nàaa? 😋</h1>
+  <div class="food-grid">
+    <div class="food">
+      <img src="pizza.jpg"><div class="food-name">Pizza</div>
+      <div class="checkbox"><label><input type="checkbox" value="Pizza"> Em chọn món này 💖</label></div>
+    </div>
+    <div class="food">
+      <img src="sushi.jpg"><div class="food-name">Sushi</div>
+      <div class="checkbox"><label><input type="checkbox" value="Sushi"> Em chọn món này 💖</label></div>
+    </div>
+    <div class="food">
+      <img src="micay.jpg"><div class="food-name">Mì cay</div>
+      <div class="checkbox"><label><input type="checkbox" value="Mì cay"> Em chọn món này 💖</label></div>
+    </div>
+  </div>
+  <button class="next-btn" onclick="saveFood()">Tiếp UWU 💞</button>
+
+  <script>
+    function saveFood() {
+      const selected = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+      localStorage.setItem("monAn", JSON.stringify(selected));
+      window.location.href = "dessert.html";
+    }
+  </script>
+</body>
+</html>

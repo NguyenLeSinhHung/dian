@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đi chơi với anh nhé bấy bii 💖</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 50px;
+    }
+    h1 {
+      color: #ff69b4;
+      font-size: 36px;
+    }
+    img {
+      width: 300px;
+      margin-top: 20px;
+      border-radius: 12px;
+    }
+    .btn {
+      font-size: 18px;
+      padding: 12px 24px;
+      margin: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+    .yes {
+      background-color: #ff6f91;
+      color: white;
+    }
+    .no {
+      background-color: #ccc;
+      color: #333;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Em ơi đi chơi với anh nhé bấy bii 💞</h1>
+  <img src="https://phamvulinh18.github.io/Date/cat.gif" alt="Mèo hỏi đi chơi">
+
+  <div>
+    <button id="yesBtn" class="btn yes" onclick="goToThankYou()">Em đồng ý 💘</button>
+    <button id="noBtn" class="btn no" onclick="shrinkNo()">Em hong chịu 😿</button>
+  </div>
+
+  <script>
+    function goToThankYou() {
+      window.location.href = "thankyou.html"; // chuyển sang trang cảm ơn
+    }
+
+    function shrinkNo() {
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      let scaleNo = 1;
+      let scaleYes = 1;
+
+      const interval = setInterval(() => {
+        scaleNo -= 0.05;
+        scaleYes += 0.05;
+
+        noBtn.style.transform = `scale(${scaleNo})`;
+        yesBtn.style.transform = `scale(${scaleYes})`;
+
+        if (scaleNo <= 0.1) {
+          clearInterval(interval);
+          noBtn.style.display = 'none';
+        }
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>

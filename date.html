@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chọn ngày điii em iuu</title>
+  <script src="data.js"></script>
+  <style>
+    body { background-color: #fff0f5; font-family: 'Segoe UI'; text-align: center; padding: 50px; }
+    h1 { font-size: 36px; color: #ff69b4; margin-bottom: 30px; }
+    input[type="date"] { padding: 10px; font-size: 18px; border: 2px solid #ff69b4; border-radius: 8px; }
+    button { padding: 10px 20px; font-size: 18px; background-color: #ff6f91; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    button:hover { background-color: #ff4f7a; }
+  </style>
+</head>
+<body>
+  <h1>Chọn ngày điii em iuu 💖</h1>
+  <p>Ngày nào: <input type="date" id="dateInput"></p>
+  <button onclick="saveDate()">Nộp</button>
+
+  <script>
+    function saveDate() {
+      const date = document.getElementById('dateInput').value;
+      if (!date) return alert("Em chưa chọn ngày đó nhaaa 😿");
+      localStorage.setItem("ngayDiChoi", date);
+      window.location.href = "food.html";
+    }
+  </script>
+</body>
+</html>

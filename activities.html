@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Em muốn chúng ta đi đâuuu 💞</title>
+  <style>
+    body {
+      background-color: #fffaf0;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #ff69b4;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    .activity-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+    .activity {
+      width: 200px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 15px;
+    }
+    .activity img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #ff69b4;
+    }
+    .activity-name {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #d94f4f;
+    }
+    .checkbox {
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .end-btn {
+      margin-top: 40px;
+      font-size: 18px;
+      padding: 12px 24px;
+      background-color: #ff6f91;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .end-btn:hover {
+      background-color: #ff4f7a;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Em muốn chúng ta đi đâuuu nàaa? 🥰</h1>
+
+  <div class="activity-grid">
+    <div class="activity">
+      <img src="https://phamvulinh18.github.io/Date/activities/aquarium.jpeg" alt="Thủy cung">
+      <div class="activity-name">Thủy cung</div>
+      <div class="checkbox"><label><input type="checkbox" value="Thủy cung"> Em chọn chỗ này 💖</label></div>
+    </div>
+
+    <div class="activity">
+      <img src="https://phamvulinh18.github.io/Date/activities/arcade.jpeg" alt="Trò chơi">
+      <div class="activity-name">Trò chơi</div>
+      <div class="checkbox"><label><input type="checkbox" value="Trò chơi"> Em chọn chỗ này 💖</label></div>
+    </div>
+
+    <div class="activity">
+      <img src="https://phamvulinh18.github.io/Date/activities/cinema.jpeg" alt="Xem phim">
+      <div class="activity-name">Xem phim</div>
+      <div class="checkbox"><label><input type="checkbox" value="Xem phim"> Em chọn chỗ này 💖</label></div>
+    </div>
+
+    <div class="activity">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG6_AAuWVt5Q94mKLH50gMPUWKU0kxfzSJfA&s" alt="Dạo phố">
+      <div class="activity-name">Dạo phố</div>
+      <div class="checkbox"><label><input type="checkbox" value="Dạo phố"> Em chọn chỗ này 💖</label></div>
+    </div>
+  </div>
+
+  <button class="end-btn" onclick="saveActivities()">Kết thúc 💌</button>
+
+  <script>
+    function saveActivities() {
+      const selected = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+      localStorage.setItem("diaDiem", JSON.stringify(selected));
+      window.location.href = "lastpage.html";
+    }
+  </script>
+
+</body>
+</html>

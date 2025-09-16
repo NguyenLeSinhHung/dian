@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang Admin – Xem dữ liệu bé iu 💖</title>
+  <style>
+    body {
+      background-color: #fef6f9;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 40px;
+      text-align: center;
+    }
+    h1 {
+      color: #ff69b4;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    .data-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+      text-align: left;
+    }
+    .data-box p {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #333;
+    }
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #ff6f91;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff4f7a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📋 Dữ liệu bé iu đã chọn</h1>
+  <div class="data-box" id="adminData"></div>
+  <button onclick="clearData()">🗑️ Xóa toàn bộ dữ liệu</button>
+
+  <script>
+    function loadData() {
+      const ngay = localStorage.getItem("ngayDiChoi") || "Chưa chọn";
+      const monAn = JSON.parse(localStorage.getItem("monAn") || "[]");
+      const trangMieng = JSON.parse(localStorage.getItem("trangMieng") || "[]");
+      const diaDiem = JSON.parse(localStorage.getItem("diaDiem") || "[]");
+
+      const html = `
+        <p><strong>Ngày đi chơi:</strong> ${ngay}</p>
+        <p><strong>Món ăn:</strong> ${monAn.length ? monAn.join(", ") : "Chưa chọn"}</p>
+        <p><strong>Tráng miệng:</strong> ${trangMieng.length ? trangMieng.join(", ") : "Chưa chọn"}</p>
+        <p><strong>Địa điểm:</strong> ${diaDiem.length ? diaDiem.join(", ") : "Chưa chọn"}</p>
+      `;
+      document.getElementById("adminData").innerHTML = html;
+    }
+
+    function clearData() {
+      if (confirm("Bạn có chắc muốn xóa toàn bộ dữ liệu không? 😿")) {
+        localStorage.clear();
+        loadData();
+        alert("Đã xóa sạch dữ liệu rồi đó Hung 😢");
+      }
+    }
+
+    window.onload = loadData;
+  </script>
+
+</body>
+</html>

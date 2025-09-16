@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ăn tráng miệng nàaa 🍮</title>
+  <script src="data.js"></script>
+
+  <style>
+    body { background-color: #fffaf0; font-family: 'Segoe UI'; text-align: center; padding: 30px; }
+    h1 { color: #ff69b4; font-size: 32px; margin-bottom: 40px; }
+    .dessert-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+    .dessert { width: 200px; background: #fff; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 15px; }
+    .dessert img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 5px solid #ff69b4; }
+    .dessert-name { font-size: 18px; margin-top: 10px; color: #d94f4f; }
+    .checkbox { margin-top: 8px; font-size: 14px; }
+    .submit-btn { margin-top: 40px; font-size: 18px; padding: 12px 24px; background: #ff6f91; color: white; border: none; border-radius: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Ăn tráng miệng nàaa 🍨 Em chọn món nào đó bé iu? 😘</h1>
+  <div class="dessert-grid">
+    <div class="dessert">
+      <img src="che.jpg"><div class="dessert-name">Chè</div>
+      <div class="checkbox"><label><input type="checkbox" value="Chè"> Em chọn món này 💖</label></div>
+    </div>
+    <div class="dessert">
+      <img src="mochi.jpg"><div class="dessert-name">Mochi</div>
+      <div class="checkbox"><label><input type="checkbox" value="Mochi"> Em chọn món này 💖</label></div>
+    </div>
+  </div>
+  <button class="submit-btn" onclick="saveDessert()">Tiếp tục 💞</button>
+
+  <script>
+    function saveDessert() {
+      const selected = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+      localStorage.setItem("trangMieng", JSON.stringify(selected));
+      window.location.href = "activities.html";
+    }
+  </script>
+</body>
+</html>
